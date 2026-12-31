@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#233127"><title>StayEase · Administration</title>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-brand"><a href="/" class="brand-mark">s</a><div><strong>StayEase</strong><span>Administrator portal</span></div></div>
+    <form id="loginForm" class="auth-card">
+      <p class="eyebrow">SECURE ADMINISTRATION</p><h1>Welcome back</h1><p class="muted">Sign in with your administrator account.</p>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="inline-error" role="alert"></p>
+      <button class="primary" type="submit">Sign in</button>
+      <button id="forgotOpen" class="text-button" type="button">Forgot password?</button>
+      <p class="auth-note">No public administrator registration. The first Super Admin is configured by the project owner.</p>
+    </form>
+  </section>
+  <main id="adminApp" class="admin-app hidden">
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="side-brand"><span class="brand-mark">s</span><span>stayease<small>ADMIN CONSOLE</small></span></a>
+      <nav id="adminNav" aria-label="Administration sections">
+        <button data-page="dashboard" class="active">▦ <span>Dashboard</span></button>
+        <button data-page="hotels">⌂ <span>Hotels</span></button>
+        <button data-page="rooms">▤ <span>Rooms</span></button>
+        <button data-page="services">✧ <span>Services</span></button>
+        <button data-page="bookings">▣ <span>Bookings</span></button>
+        <button data-page="customers">♙ <span>Customers</span></button>
+        <button data-page="payments">₹ <span>Payments</span></button>
+        <button data-page="reviews">☆ <span>Reviews</span></button>
+        <button data-page="promotions">％ <span>Promotions</span></button>
+        <button data-page="reports">▥ <span>Reports & activity</span></button>
+        <button data-page="administrators">♧ <span>Administrators</span></button>
+        <button data-page="settings">⚙ <span>Settings</span></button>
+      </nav>
+      <div class="side-foot"><a href="/">← Customer website</a><button id="logoutButton" type="button">Sign out</button></div>
+    </aside>
+    <section class="workspace">
+      <header class="topbar"><button id="sidebarToggle" class="icon-button" aria-label="Toggle navigation">☰</button><div><span class="top-title" id="topTitle">Dashboard</span><small id="topDate"></small></div><div class="admin-identity"><span class="avatar">A</span><span><b id="adminEmail">Administrator</b><small id="adminRole"></small></span><button id="themeToggle" class="text-button" type="button">Dark mode</button><button id="changePassword" class="text-button" type="button">Change password</button></div></header>
+      <div id="pageContent" class="page-content"><div class="loading-card">Loading StayEase administration…</div></div>
+    </section>
+  </main>
+  <dialog id="forgotDialog" class="dialog"><button class="dialog-x" data-close>×</button><p class="eyebrow">ACCOUNT RECOVERY</p><h2>Reset administrator password</h2><p class="muted">If the account is active and email delivery is configured, a one-time link will be sent.</p><form id="forgotForm"><label>Administrator email<input name="email" type="email" required></label><button class="primary">Send reset link</button></form></dialog>
+  <dialog id="resetDialog" class="dialog"><p class="eyebrow">ACCOUNT RECOVERY</p><h2>Choose a new password</h2><form id="resetForm"><label>New password (12 characters minimum)<input name="password" type="password" minlength="12" required></label><button class="primary">Save new password</button></form></dialog>
+  <dialog id="changeDialog" class="dialog"><button class="dialog-x" data-close>×</button><p class="eyebrow">ACCOUNT SECURITY</p><h2>Change password</h2><form id="changeForm"><label>Current password<input name="currentPassword" type="password" required></label><label>New password (12 characters minimum)<input name="newPassword" type="password" minlength="12" required></label><button class="primary">Update password</button></form></dialog>
+  <dialog id="editDialog" class="dialog wide-dialog"><button class="dialog-x" data-close>×</button><div id="editContent"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="errorDialog" class="dialog error-dialog"><p class="eyebrow">ADMINISTRATION</p><h2>Something needs attention</h2><p id="errorText"></p><button class="primary" data-close>Got it</button></dialog>
+  <script src="/admin.js" defer></script>
+  <script src="/admin-lists.js" defer></script>
+  <script src="/admin-reports.js" defer></script>
+  <script src="/admin-operations.js" defer></script>
+</body>
+</html>
+
+
+
+

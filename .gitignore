@@ -1,0 +1,28 @@
+.env
+data/stayease.sqlite
+data/stayease.sqlite-shm
+data/stayease.sqlite-wal
+public/uploads/
+data/bookings.json
+data/waitlist.json
+
+# Dependencies
+node_modules/
+
+# Runtime data and customer records
+data/
+
+# Local environment and secrets
+.env
+.env.*
+
+# Keep the example environment template
+!.env.example
+
+# Backups and logs
+*.backup
+*.bak
+*.log
+
+# GitHub / deployment
+.DS_Store
